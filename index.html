@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text to Speech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-microphone-alt"></i> Text to Speech</h1>
+
+        <form action="/speak" method="POST">
+            <label for="text"><i class="fas fa-edit"></i> Enter your text:</label>
+            <textarea name="text" id="text" placeholder="Type something..." required></textarea>
+
+            <label for="voice"><i class="fas fa-user-voice"></i> Select a voice:</label>
+            <select name="voice" id="voice" required>
+                <option value="">Choose a voice</option>
+                {% for voice in voices %}
+                    <option value="{{ voice.name }}">{{ voice.label }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit"><i class="fas fa-play-circle"></i> Speak</button>
+        </form>
+
+        {% if audio_url %}
+        <div class="player">
+            <h2><i class="fas fa-volume-up"></i> Preview:</h2>
+            <audio controls autoplay>
+                <source src="{{ audio_url }}" type="audio/mp3">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        {% elif error %}
+        <div class="error"><i class="fas fa-exclamation-triangle"></i> {{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
